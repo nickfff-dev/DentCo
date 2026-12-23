@@ -1,5 +1,6 @@
-/* Clarity AI Visibility + Referrals collector v4 (paste method only).
-   One pasted request gives two JSON outputs: column B of ClarityAI and column B of AIReferrals.
+
+/* Clarity AI Visibility + Referrals + Topic Reports collector v5 (paste method only).
+   One pasted request gives three outputs: ClarityAI (column B), AIReferrals (column B) and TopicReports (rows, paste in column A).
    1. Let the AI Visibility page load fully, with the filters you want.
    2. F12 > Console: paste this file, press Enter. A panel appears ("undefined" in the console is normal).
    3. Network tab: right-click a "v2" request whose Payload shows operationName "getAI..." > Copy > Copy as fetch (or Node.js fetch).
@@ -17,7 +18,7 @@
   var paste = el('textarea', BOX + ';height:70px');
   var results = el('div');
   var bGo = el('button', BTN, 'Get data'), bClose = el('button', BTN, 'Close');
-  panel.append(el('strong', '', 'Clarity AI collector v4'), log, paste, results, bGo, bClose);
+  panel.append(el('strong', '', 'Clarity AI collector v5'), log, paste, results, bGo, bClose);
   document.body.appendChild(panel);
   function say(m) { log.textContent += '\n' + m; panel.scrollTop = panel.scrollHeight; }
   window.__clarityAIStop = bClose.onclick = function () { panel.remove(); };
@@ -28,13 +29,14 @@
     if (!url) throw new Error('That is not a "Copy as fetch" snippet.');
     var opts = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
     var vars = opts.body && JSON.parse(opts.body).variables;
-    if (!vars || !vars.filters) throw new Error('That request has no filters. Copy a "v2" request with operationName "getAI...".');
+    if (!vars || !vars.projectId) throw new Error('Copy a "v2" request with operationName "getAI...".');
+    var headers = {};
+    Object.keys(opts.headers || {}).forEach(function (k) { if (!/^(content-length|cookie|host|origin|referer|user-agent|sec-|:)/i.test(k)) headers[k.toLowerCase()] = opts.headers[k]; });
+    if (!vars.filters) return { url: url, headers: headers, project: vars.projectId };
     var f = JSON.parse(vars.filters), list = f.filters || [];
     if (!list.some(function (x) { return x.field === 'BotType'; })) throw new Error('That request is not from AI Visibility bot activity. Copy a "getAI..." one.');
     var range = list.filter(function (x) { return x.value && x.value.min && x.value.max; })[0];
     if (!range) throw new Error('No date range found in that request.');
-    var headers = {};
-    Object.keys(opts.headers || {}).forEach(function (k) { if (!/^(content-length|cookie|host|origin|referer|user-agent|sec-|:)/i.test(k)) headers[k.toLowerCase()] = opts.headers[k]; });
     return { url: url, headers: headers, project: vars.projectId, filters: vars.filters, parsed: f, range: range.value, field: range.field };
   }
   bGo.onclick = async function () {
@@ -42,8 +44,9 @@
     var req;
     try { req = readRequest(paste.value.trim()); } catch (e) { say('Paste problem: ' + e.message); return; }
     bGo.disabled = true;
-    await run(req);
-    await runReferrals(req);
+    if (req.filters) { await run(req); await runReferrals(req); }
+    else say('No date filters in this request, so only topic reports will be fetched.');
+    await runTopics(req);
     bGo.disabled = false;
   };
 
@@ -178,5 +181,88 @@
       show('Referrals JSON', json, 'clarity-referrals');
       say('Referrals: ' + now.sessions + ' AI sessions over ' + days + ' days, ' + last30.sessions + ' over 30.');
     } catch (e) { say('Referrals failed: ' + e.message); }
+  }
+
+  /* ---------- topic reports ---------- */
+  function tq(op, args, field, body, decl) {
+    return 'query ' + op + '($projectId: String!' + (decl || '') + ') { projectFeatures(id: $projectId) { id dashboard { aiEconomy { ' + field + args + ' { ' + body + ' } } } } }';
+  }
+  var RUN_DECL = ', $topicId: String!, $runId: String', RUN_ARGS = '(topicId: $topicId, runId: $runId)';
+  var CV_DECL = RUN_DECL + ', $competitorsVersion: Int', CV_ARGS = '(topicId: $topicId, runId: $runId, competitorsVersion: $competitorsVersion)';
+  var TQ = {
+    topics: ['getSimulationTopics', tq('getSimulationTopics', '', 'simulationTopics', 'topicId topicName userApproved questions { text } reports { runId topicVersion citationRate competitiveShare createdAt status completedTaskPercentage }')],
+    metrics: ['getSimulationMetrics', tq('getSimulationMetrics', CV_ARGS, 'simulationMetrics', 'answerCount citationRate competitiveShare citationCount citedPageCount avgContentAttribution avgAnswerContribution totalCitationCount', CV_DECL)],
+    domains: ['getSimulationDomainMetrics', tq('getSimulationDomainMetrics', CV_ARGS, 'simulationDomainMetrics', 'rank totalCitationsCount domains { citationDomain answerCount citationCount citedPageCount avgContentAttribution avgAnswerContribution ownedBy }', CV_DECL)],
+    opportunities: ['getSimulationContentOpportunities', tq('getSimulationContentOpportunities', RUN_ARGS, 'simulationContentOpportunities', 'label insights coveredByDomains', RUN_DECL)],
+    strengths: ['getSimulationContentStrengths', tq('getSimulationContentStrengths', RUN_ARGS, 'simulationContentStrengths', 'label rationale memberUrls', RUN_DECL)]
+  };
+  var COMPETITORS = 'query getCompetitors($projectId: String!) { competitorAnalysis(projectId: $projectId) { competitors { domains { domain } } } }';
+
+  async function post(req, op, query, variables) {
+    var r = await fetch(req.url, { method: 'POST', credentials: 'include', headers: req.headers,
+      body: JSON.stringify({ operationName: op, variables: Object.assign({ projectId: req.project }, variables), query: query }) });
+    var text = await r.text(), j;
+    try { j = JSON.parse(text); } catch (e) { throw new Error('HTTP ' + r.status + ', not JSON'); }
+    if (j.errors || !j.data) throw new Error('HTTP ' + r.status + ': ' + JSON.stringify(j.errors || j).slice(0, 200));
+    return j.data;
+  }
+  function when(x) { return new Date(/^\d+$/.test(x) ? Number(x) : x).getTime() || 0; }
+
+  async function runTopics(req) {
+    async function get(key, vars, errors) {
+      var op = TQ[key][0];
+      try {
+        var data = (await post(req, op, TQ[key][1], vars)).projectFeatures.dashboard.aiEconomy;
+        return data[Object.keys(data).filter(function (k) { return k !== '__typename'; })[0]];
+      } catch (e) { errors.push(op + ': ' + e.message); say(op + ' failed: ' + e.message); return null; }
+    }
+    try {
+      say('Fetching topic reports...');
+      var errs = [], topics = await get('topics', {}, errs);
+      if (!topics) return;
+      var competitors = [];
+      try { competitors = ((await post(req, 'getCompetitors', COMPETITORS, {})).competitorAnalysis.competitors.domains || []).map(function (d) { return d.domain; }); }
+      catch (e) { say('getCompetitors failed: ' + e.message); }
+      var today = new Date().toLocaleDateString('en-CA'), records = [];
+      for (var i = 0; i < topics.length; i++) {
+        var t = topics[i];
+        var all = (t.reports || []).slice().sort(function (a, b) { return when(b.createdAt) - when(a.createdAt); });
+        var done = all.filter(function (x) { return Number(x.completedTaskPercentage) >= 100 || /complete|succe/i.test(x.status); });
+        var latest = done[0] || all[0];
+        if (!latest) { say(t.topicName + ': no report yet, skipped.'); continue; }
+        var errors = [], vars = { topicId: t.topicId, runId: latest.runId }, cv = Object.assign({ competitorsVersion: 0 }, vars);
+        var metrics = await get('metrics', cv, errors);
+        var dom = (await get('domains', cv, errors)) || {};
+        var opps = await get('opportunities', vars, errors);
+        var strengths = await get('strengths', vars, errors);
+        var prevRun = done[1];
+        var prev = prevRun ? await get('metrics', { topicId: t.topicId, runId: prevRun.runId, competitorsVersion: 0 }, errors) : null;
+        var domains = (dom.domains || []).slice().sort(function (a, b) { return b.citationCount - a.citationCount; });
+        var categories = {};
+        domains.forEach(function (d) { var k = d.ownedBy || 'Unknown'; categories[k] = (categories[k] || 0) + d.citationCount; });
+        /* keep the top 25 plus every domain that is yours or a competitor's */
+        var kept = domains.filter(function (d, n) { return n < 25 || !/other/i.test(d.ownedBy || 'other'); });
+        records.push({
+          type: 'ai_topic', captured: today, project: req.project, topicId: t.topicId, topic: t.topicName,
+          runId: latest.runId, runDate: new Date(when(latest.createdAt)).toISOString(), status: latest.status,
+          questions: (t.questions || []).map(function (q) { return q.text; }),
+          metrics: metrics, previous: prev ? { runId: prevRun.runId, runDate: new Date(when(prevRun.createdAt)).toISOString(), metrics: prev } : null,
+          history: done.slice(0, 12).map(function (x) { return { date: new Date(when(x.createdAt)).toISOString().slice(0, 10), citationRate: x.citationRate, competitiveShare: x.competitiveShare }; }),
+          rank: dom.rank, totalCitations: dom.totalCitationsCount, domainCount: domains.length, categories: categories, domains: kept,
+          competitors: competitors, opportunities: opps, strengths: strengths, errors: errors
+        });
+        say(t.topicName + ': report of ' + records[records.length - 1].runDate.slice(0, 10) + (errors.length ? ' (with errors)' : ' OK'));
+      }
+      if (!records.length) return;
+      /* one row per topic: captured date, report date, topic, runId, JSON */
+      var rows = records.map(function (r) {
+        var j = JSON.stringify(r);
+        if (j.length > 49000) say('WARNING: ' + r.topic + ' is ' + j.length + ' characters, over the Sheets cell limit.');
+        return [r.captured, r.runDate.slice(0, 10), r.topic.replace(/\s+/g, ' '), r.runId, j].join('\t');
+      }).join('\n');
+      window.__clarityAITopics = records;
+      show('Topic rows', rows, 'clarity-topics');
+      say('Topics done: ' + records.length + ' report(s).');
+    } catch (e) { say('Topics failed: ' + e.message); }
   }
 })();
