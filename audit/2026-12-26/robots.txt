@@ -1,0 +1,61 @@
+User-agent: *
+Disallow: /wp-admin/
+# Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://dentco.us/sitemap_index.xml
+
+User-agent: *
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+
+# Allow AI search and answer engines to cite you
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+User-agent: *
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+
+# BEGIN Elementor Agent Ready
+
+User-agent: GPTBot
+Disallow: /wp-admin/
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Applebot-Extended
+Disallow: /wp-admin/
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Amazonbot
+Disallow: /wp-admin/
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: meta-externalagent
+Disallow: /wp-admin/
+Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+# END Elementor Agent Ready

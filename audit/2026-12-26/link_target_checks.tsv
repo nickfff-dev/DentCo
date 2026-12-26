@@ -1,0 +1,33 @@
+requested_path	result	resolves_to_or_note	method
+/bmw-body-repair	resolves elsewhere	/bmw-auto-body-repair/	WebFetch canonical+H1
+/mercedes-body-repair	resolves elsewhere	/mercedes-body-repair-orange-county/	WebFetch canonical+H1
+/complete-paint	resolves elsewhere	/our-unique-service/complete-paint/	WebFetch canonical+H1
+/san-juan-capistrano-auto-body-shop	resolves elsewhere	/san-juan-capistrano-body-shop/	WebFetch canonical+H1
+/laguna-hills-auto-body-shop	resolves elsewhere	/laguna-hills-body-shop/	WebFetch canonical+H1
+/porsche-auto-body-irvine	resolves elsewhere	/porsche-collision-repair/	WebFetch canonical+H1
+/guides/should-i-use-insurance	resolves elsewhere	/out-of-pocket-vs-insurance/	WebFetch canonical+H1
+/irvine-body-shop	resolves elsewhere	/irvine-auto-body-shop/	WebFetch canonical+H1
+/irvine-body-shop/	redirect (confirmed)	/irvine-auto-body-shop/	browser final URL
+/wheel-repair	resolves elsewhere	/our-unique-service/bumper-repair/	WebFetch canonical+H1
+/services/paintless-dent-repair	resolves elsewhere	/	WebFetch canonical+H1
+/services	resolves elsewhere	/	WebFetch canonical+H1
+/contact	resolves elsewhere	/contact-and-directions/	WebFetch canonical+H1
+/case-study	200 indexable, not in any sitemap	/case-study/	WebFetch
+/bmw--auto-body-repair	resolves elsewhere	/bmw-auto-body-repair/	WebFetch canonical+H1
+/lake-forest-body-shop	resolves elsewhere	/lake-forest-auto-body-shop/	WebFetch canonical+H1
+/aliso-viejo-body-shop	resolves elsewhere	/aliso-viejo-auto-body-shop/	WebFetch canonical+H1
+/insurance-vs-out-of-pocket-auto-body-repair	resolves elsewhere	/out-of-pocket-vs-insurance/	WebFetch canonical+H1
+/auto-insurance-exposed-scams-lawsuits-broken-promises/	resolves elsewhere	/dentco-tv/auto-insurance-exposed-scams-lawsuits-broken-promises/	WebFetch canonical+H1
+/bmw-body-shop-near-me/when-should-i-use-insurance/	resolves elsewhere	/out-of-pocket-vs-insurance/	WebFetch canonical+H1
+/ambassador/dentco.us/rewards	resolves elsewhere	/ambassador/ (relative-link bug)	WebFetch canonical+H1
+/pdr-vs-traditional-repair	BROKEN (fetch client error)	intended /pdr-vs-traditional-paint-repair/	WebFetch
+/one-day-collision-repair	BROKEN (fetch client error)	intended /1-day-collision-repair/	WebFetch
+/outofpocketversusinsurance	BROKEN (fetch client error)	intended /out-of-pocket-vs-insurance/	WebFetch
+/bumper-repair-cost-orange-county/	BROKEN (fetch client error)	intended /bumper-repair-cost-near-me/	WebFetch
+/mission-viejo-body-shop	404 (confirmed)	intended /mission-viejo-auto-body-shop/	browser shows Page Not Found
+/dentco-tv/%5BRELATED_VIDEO_SLUG_1%5D (and _2, _3)	template token, not a real URL	unfilled placeholder	WebFetch body
+/?page_id=7175&preview_id=7175&preview_nonce=...&preview=true	draft preview link in body	should be /out-of-pocket-vs-insurance/	WebFetch body
+/out-of-pocket-vs-insurance/Report of Traffic Accident... (SR-1)	malformed href	link text pasted into href	WebFetch body
+/home/	200 index, canonical to /	old homepage (page 7), not in sitemap	WebFetch
+/bmw-auto-repair/	attachment page, resolves to /	media 9464 unattached	WebFetch
+/1-day-collision-repair/tesla-model-3-body-repair-1000x600-2/	attachment redirect (confirmed)	/1-day-collision-repair/	browser final URL

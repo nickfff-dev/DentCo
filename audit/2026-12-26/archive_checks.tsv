@@ -1,0 +1,11 @@
+url_pattern	example	result	robots	note
+tag archive	/tag/bakersfield-auto-body/	200	follow, noindex	105 tags exist; 10 have 0 posts; 6 reference Bakersfield
+category archive	/category/uncategorized/	200	index, follow	all 13 posts in Uncategorized; paginated /page/2/ also index
+author archive	/?author=2	resolves to /	index (home)	author archives disabled; users REST route disabled
+date archive	/2026/08/	404 (fetch client error)	-	date archives disabled
+search	/?s=dent	200	follow, noindex	ok
+paged home	/page/2/	resolves to / content	canonical /	ok
+attachment pages	/?attachment_id=N and /parent/slug/	redirect to parent (or / if unattached)	-	476 media items in library
+feed	/feed/	200 RSS	-	lists 10 posts incl. redirected /when-should-i-use-insurance/
+case-study post type	/case-study/ + 2 items	200	index, follow	not in sitemap_index.xml; /case-study-sitemap.xml 404
+REST API	/wp-json/wp/v2/pages	200 public	-	pages/posts/media/tags exposed; users route disabled
