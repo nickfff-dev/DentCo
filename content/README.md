@@ -63,3 +63,16 @@ dentco.us blocks direct downloads from this environment, so the markup was read 
 4. **Irvine review:** the Michael B. Yelp quote is kept, without the "Irvine, CA" tag, since the review doesn't say where the customer lives.
 5. **Tesla Model Y before photo:** the bumper cost page uses media 6531 and the Tesla bumper page uses 2202. These files use 6531. Check which is right.
 6. **Duplicate URLs:** the old pages link to /irvine-body-shop/ (a separate live page, ID 3002) and /laguna-hills-auto-body-shop/. Worth checking for duplicates before the move.
+
+## Batch 2: BMW auto body repair (27 Dec)
+
+| Page | Category | Status before | Before | Rectified ACF |
+|------|----------|---------------|--------|---------------|
+| /bmw-auto-body-repair/ (ID 3782) | brand | Elementor v4 atomic page, keyword-style layout | [html](before/brand/bmw-auto-body-repair.html) | [json](acf/brand/bmw-auto-body-repair.json) |
+
+- **Before copy:** this page is built from atomic elements, not an HTML widget, so the before file keeps every heading, paragraph, list item, link, image and alt text in order, without the Elementor wrappers and generated classes. The live Scratch & Paint card shows broken "â€”" characters.
+- **Removed claims:** "factory color match guaranteed", "repairs are invisible", "won't appear in your CARFAX history", "equivalent or superior quality to a dealer", "most clients save hundreds", the dealer "one to two weeks" comparison, "The Big Lie" and the insurance rant. Old prices ($300–$700, $700–$1,500, $1,500–$2,500+) are replaced with the approved ranges.
+- **Repair case:** the BMW M2 job already in the repo (trunk and bumper replacement, $3,355, 2 days, corporate quote $6,277 and 9 days) is used in `mid_img_caption`. Its before and after photos are media 6530 and 6532 if you want one of them for `mid_img_src` or `hero_img_src`.
+- **Same assumptions as Tesla:** price card labels (PDR, bumper, panel, collision) and the `schema_area_served` format.
+- **Rank Math:** focus keyword `BMW auto body repair`. Title: `BMW Auto Body Repair Orange County: 6 Proven, Honest Fixes`. Description: `BMW auto body repair in Orange County at DentCo, Laguna Hills. Dents, scratches, bumpers and collision repair on every BMW series, with a free written estimate.`
+- **Overlap to check:** the page links to /bmw-body-repair, /bmw-body-shop-near-me/ and /bmw-bumper-repair/, which target close keywords.
