@@ -27,3 +27,10 @@ DentCo TV videos: linked from /dentco-tv/ hub only.
 - /tesla-bumper-repair-cost/ returns 404 (Nickson keeping it).
 - /tesla-body-repair-cost/ still points to /orange-county/ (should be /tesla-body-repair-orange-county/).
 - Duplicate rules: /wheel-repair/ x2, /is-it-better-to-pay-out-of-pocket-for-car-repair/ x2.
+
+## Live check, Dec 27 19:10Z (logged out)
+- Footer has 90 links in Quick Access + 7 accordions. All 90 are published pages; none is a redirect source in the 16:31 export.
+- Listed twice (Services and another heading): /collision-repair-cost-estimate/, /bumper-repair-cost-near-me/, /car-dent-repair-price/, /paint-scratch-repair-cost/, /ferrari-collision-repair-socal/.
+- No blog posts in the footer; posts still in Uncategorized.
+- Fixed and confirmed: /bumper-repair-cost-near-me/ and /tesla-bumper-repair-cost/ are back; /tesla-body-repair-cost/ lands on /tesla-body-repair-orange-county/; /wheel-repair/ lands on /bumper-repair-cost-near-me/; redirected pages 5834, 3727, 3683 and posts 2869, 2836, 2747 are no longer published.
+- Still open: related-links block on pages (seen on Tesla and bumper pages) links /bmw-body-repair, /lexus-body-repair, /mercedes-body-repair, /complete-paint, /ceramic-coating, /same-day-dent-repair, /san-juan-capistrano-auto-body-shop, /guides/should-i-use-insurance and /bumper-repair (404). /high-end-auto-body-shop/ still published. Privacy policy holds stray city links and placeholder text.
