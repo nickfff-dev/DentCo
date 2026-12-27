@@ -1,0 +1,9 @@
+reason	source	validation	pages
+Page with redirect	Website	Not Started	34844
+Alternate page with proper canonical tag	Website	Not Started	34762
+Not found (404)	Website	Not Started	22
+Excluded by noindex tag	Website	Not Started	2
+Crawled - currently not indexed	Google systems	Not Started	19
+Blocked by robots.txt	Website	Passed	1
+Redirect error	Website	N/A	0
+Discovered - currently not indexed	Google systems	Passed	1

@@ -1,0 +1,51 @@
+source	target	code	hits	last_access
+/auto-body-shop-laguna-hills/	/laguna-hills-body-shop/	301	89	2026-12-27
+/our-unique-service/bmw-body-repair/	/bmw-auto-body-repair/	301	128	2026-12-27
+/our-unique-service/mercedes-body-repair/	/mercedes-body-repair-orange-county/	301	182	2026-12-27
+/mercedes-body-shop-near-me/	/mercedes-body-repair-orange-county/	301	93	2026-12-27
+/our-unique-service/tesla-body-repair/	/before-after-tesla-repairs/	301	119	2026-12-27
+/tesla-body-shop-near-me/	/orange-county/	301	151	2026-12-27
+/minor-accident-repair-cost/	/is-it-worth-fixing-minor-car-damage/	301	107	2026-12-27
+/use-auto-insurance-or-pay-out-of-pocket/	/out-of-pocket-vs-insurance/	301	145	2026-12-27
+/body-shop-without-insurance/	/repair-car-without-insurance-claim/	301	52	2026-12-26
+/will-a-claim-raise-my-insurance-premium/	/out-of-pocket-vs-insurance/	301	97	2026-12-27
+/avoid-insurance-car-repair/	/shouldiuseinsurance/	301	42	2026-12-26
+/bmw-body-repair-orange-county/	/bmw-auto-body-repair/	301	92	2026-12-27
+/tesla-repair-cost/	/orange-county/	301	111	2026-12-27
+/how-much-does-it-cost-to-paint-a-car/	/cost-of-painting-a-car/	301	444	2026-12-27
+/should-i-go-through-insurance-for-a-dent/	/out-of-pocket-vs-insurance/	301	120	2026-12-26
+/when-should-i-use-insurance/	/out-of-pocket-vs-insurance/	301	278	2026-12-27
+/bumper-repair-cost/	/bumper-repair-cost-near-me/	301	142	2026-12-27
+/bumper-repaint-cost/	/bumper-repair-cost-near-me/	301	97	2026-12-26
+/paintless-dent-repair-cost/	/pdr-vs-traditional-paint-repair/	301	122	2026-12-26
+/deductible-vs-repair-cost/	/out-of-pocket-vs-insurance/	301	165	2026-12-26
+/is-it-better-to-pay-out-of-pocket-for-car-repair/	/out-of-pocket-vs-insurance/	301	0	-	(duplicate rule)
+/is-it-better-to-pay-out-of-pocket-for-car-repair/	/out-of-pocket-vs-insurance/	301	131	2026-12-26
+/tesla-body-repair-cost/	/tesla-repair-cost/	301	40	2026-12-26	(chain: target redirects to /orange-county/)
+/carafx-insurance-impact/	/carfax-damage-reporting-rules/	301	231	2026-12-26
+/lifetime-warranty-details-2/	/lifetime-warranty-details/	301	79	2026-12-26
+/repair-vs-replace-cost/	/repair-vs-replace-bumper-cost/	301	111	2026-12-26
+/full-paint-job-cost/	/how-much-does-it-cost-to-paint-a-car/	301	119	2026-12-26	(chain: target redirects to /cost-of-painting-a-car/)
+/how-much-does-dent-repair-cost/	/car-dent-repair-price/	301	455	2026-12-27
+/book-estimate/	/book-an-estimate/	301	179	2026-12-26
+/irvine-body-shop/	/irvine-auto-body-shop/	301	492	2026-12-27
+/dentco-pays-deductibles/	/when-should-i-use-insurance/	301	85	2026-12-26	(chain)
+/does-a-repair-affect-my-carfax-or-insurance/	/does-a-minor-accident-go-on-carfax/	301	14	2026-12-21
+/bumper-repair-cost-orange-county/	/bumper-repair-cost-near-me/	301	91	2026-12-24
+/laguna-hills-auto-body-shop	/laguna-hills-body-shop/	301	192	2026-12-26
+/san-juan-capistrano-auto-body-shop	/san-juan-capistrano-body-shop/	301	186	2026-12-26
+/ambassador/dentco.us/rewards	/ambassador	301	119	2026-12-26	(papers over a relative-link bug; target lacks slash)
+/terms	/	301	143	2026-12-26
+/services	/	301	357	2026-12-27
+/laguna-beach-body-shop	/laguna-beach-auto-body-shop	301	172	2026-12-27
+/insurance-vs-out-of-pocket-auto-body-repair	/use-auto-insurance-or-pay-out-of-pocket/	301	134	2026-12-27	(chain)
+/aliso-viejo-body-shop	/aliso-viejo-auto-body-shop	301	176	2026-12-27
+/services/paintless-dent-repair	/	301	155	2026-12-27
+/porsche-auto-body-irvine	/porsche-collision-repair/	301	236	2026-12-26
+/newport-coast-body-shop	/newport-coast-auto-body-shop	301	3	2026-09-24
+/corona-del-mar-body-shop	/corona-del-mar-auto-body-shop	301	1	2026-08-25
+/guides/should-i-use-insurance	/use-auto-insurance-or-pay-out-of-pocket/	301	200	2026-12-26	(chain)
+/laguna-niguel-body-shop	/laguna-niguel-auto-body-shop	301	173	2026-12-27
+/lake-forest-body-shop	/lake-forest-auto-body-shop	301	173	2026-12-27
+/wheel-repair/	/bumper-repair/	301	0	-	(duplicate rule)
+/wheel-repair/	/bumper-repair/	301	345	2026-12-27	(target then resolves to /our-unique-service/bumper-repair/)
