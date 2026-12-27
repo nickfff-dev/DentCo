@@ -22,3 +22,18 @@ Undo: same screen, Status: Published.
 
 ## 3. Then clear caches
 Rank Math sitemap cache (Sitemap Settings, save) and "Purge cache" in the admin bar; resubmit sitemap_index.xml in Search Console.
+
+## 4. Shared related-links block (Dec 27, 14:45Z)
+Not found in post content text. Find it in: Templates > Saved Templates / Theme Builder > Single; else WP File Manager search of the active theme for "bmw-body-repair"; else Better Search Replace dry run.
+Links to change (pages carrying each, from the Dec 26 crawl of 162 pages):
+- /mercedes-body-repair -> /mercedes-body-repair-orange-county/ (59)
+- /bmw-body-repair -> /bmw-auto-body-repair/ (58)
+- /complete-paint -> /our-unique-service/complete-paint/ (51)
+- /san-juan-capistrano-auto-body-shop -> /san-juan-capistrano-body-shop/ (40)
+- /when-should-i-use-insurance -> /out-of-pocket-vs-insurance/ (39)
+- /irvine-body-shop -> /irvine-auto-body-shop/ (30)
+- /laguna-hills-auto-body-shop -> /laguna-hills-body-shop/ (30)
+- /porsche-auto-body-irvine -> /porsche-collision-repair/ (22)
+
+## Spam query URLs
+Done by Nickson Dec 27: .htaccess rule returns 410 for ?detail/ ?goods/ ?jp/ with ErrorDocument 410 "Gone".
