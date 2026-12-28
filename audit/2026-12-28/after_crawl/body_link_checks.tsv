@@ -1,0 +1,16 @@
+target	linked_from	result	source
+/high-end-auto-body-shop	/	resolves elsewhere: serves /luxury-car-body-shop-near-me/ (canonical, title, H1 of that page)	WebFetch 2026-12-28
+/lowercost/	/affordable-body-shop-near-me/	client error (page not retrieved; likely 404)	WebFetch 2026-12-28 with ?nc=20261228 (plain fetch gave an empty stored copy)
+/san-clemente-body-shop	/dana-point-auto-body-shop/	client error (page not retrieved; likely 404)	WebFetch 2026-12-28
+/newport-beach-body-shop	/infiniti-body-repair-orange-county/	client error (page not retrieved; likely 404)	WebFetch 2026-12-28
+/dentco-tv/[RELATED_VIDEO_SLUG_1] (also _2, _3)	/dentco-tv/this-porsche-deserved-better-912-6-full-restoration/, /dentco-tv/dentco-autobody-starts-a-preservation-repair-on-a-1971-911-t-targa/	client error (page not retrieved; likely 404); only _1 fetched	WebFetch 2026-12-28
+/out-of-pocket-vs-insurance/Report of Traffic Accident Occurring in California (SR-1)	/out-of-pocket-vs-insurance/	client error (page not retrieved; likely 404)	WebFetch 2026-12-28
+/ambassador/dentco.us/rewards	/ambassador/	resolves to /ambassador/ itself (canonical /ambassador/), not /rewards/	WebFetch 2026-12-28
+/case-study	/	200, canonical /case-study/, no H1, not in sitemap	WebFetch 2026-12-28 with ?nc=20261228
+/?page_id=7175&preview=true...#calculator	/out-of-pocket-vs-insurance/	WordPress preview link in public body; not fetched	not checked
+/bmw--auto-body-repair	/irvine-auto-body-shop/, /laguna-hills-body-shop/	resolves elsewhere to /bmw-auto-body-repair/	2026-12-26/link_target_checks.tsv (not re-fetched)
+/lake-forest-body-shop	/mission-viejo-auto-body-shop/	301 to /lake-forest-auto-body-shop	2026-12-26/redirection_plugin_redirects.tsv (not re-fetched)
+/laguna-niguel-body-shop	/mission-viejo-auto-body-shop/	301 to /laguna-niguel-auto-body-shop	2026-12-26/redirection_plugin_redirects.tsv (not re-fetched)
+/aliso-viejo-body-shop	/mission-viejo-auto-body-shop/	301 to /aliso-viejo-auto-body-shop	2026-12-26/redirection_plugin_redirects.tsv (not re-fetched)
+/laguna-beach-body-shop	/dana-point-auto-body-shop/	301 to /laguna-beach-auto-body-shop	2026-12-26/redirection_plugin_redirects.tsv (not re-fetched)
+/services	/cost-of-painting-a-car/	301 to /	2026-12-26/redirection_plugin_redirects.tsv (not re-fetched)
