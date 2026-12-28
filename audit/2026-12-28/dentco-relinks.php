@@ -138,8 +138,8 @@ foreach ( $DL_PAIRS as $p ) {
 $likes = array_unique( $likes );
 $pc = implode( ' OR ', array_map( fn( $l ) => "post_content LIKE $l", $likes ) );
 $mc = implode( ' OR ', array_map( fn( $l ) => "meta_value LIKE $l", $likes ) );
-$posts = $wpdb->get_results( "SELECT ID, post_type, post_name, post_content FROM {$wpdb->posts} WHERE post_type <> 'revision' AND ($pc)" );
-$metas = $wpdb->get_results( "SELECT m.meta_id, m.post_id, m.meta_key, m.meta_value, p.post_name, p.post_type FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.post_type <> 'revision' AND ($mc)" );
+$posts = $wpdb->get_results( "SELECT ID, post_type, post_name, post_content FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','od_url_metrics') AND ($pc)" );
+$metas = $wpdb->get_results( "SELECT m.meta_id, m.post_id, m.meta_key, m.meta_value, p.post_name, p.post_type FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.post_type NOT IN ('revision','od_url_metrics') AND ($mc)" );
 
 $changes = []; $backup = []; $skipped = [];
 foreach ( $posts as $r ) {
