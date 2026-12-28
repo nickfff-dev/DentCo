@@ -1,0 +1,17 @@
+DentCo security check (Dec 28, 2026)
+
+Read-only check of dentco.us for signs of a past compromise. Nothing on the site was changed during the check.
+
+Result: no sign of compromise found.
+
+Checks and results
+1. Administrator accounts: 3 accounts, all known to the site owner and developer. No unknown users.
+2. Uploads folder: searched every folder for PHP files, which should never be there. None found apart from a 5-byte blank index.php placeholder.
+3. Must-use plugins (load on every page, a common hiding place): 5 files, all known. Two are hosting tools, one is a 2021 management tool loader, one blocks username lookups (added Dec 26), and one returns 410 for the spam addresses (added Dec 27).
+4. Site root files: all WordPress core files plus the developer's own maintenance tools. No unknown scripts.
+5. wp-content folder: no unknown PHP files. Recent changes on Oct 21, 2026 match the host's page cache being switched on.
+6. Plugins: 32 installed (21 active, 11 inactive), all known plugins. 18 have updates waiting, which are part of the remaining work.
+7. Spam pages: the spam addresses never produced pages on the site. WordPress answered them with the homepage until Dec 27 and now returns 410 Gone. The Dec 26 crawl of all 162 sitemap pages found no spam content on any of them.
+
+Not covered
+A file-by-file checksum comparison of the WordPress core files against the official release was not run.

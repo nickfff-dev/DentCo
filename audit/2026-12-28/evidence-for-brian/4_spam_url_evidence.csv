@@ -1,0 +1,34 @@
+Spam URL evidence for dentco.us
+"Spam addresses follow three patterns: /?detail/..., /?goods/... and /?jp/....html. None are in the sitemap. Since Dec 27 an .htaccess rule answers all of them with 410 Gone."
+
+Table A: Search Console not-indexed vs indexed pages by date
+date_first_seen,not_indexed,indexed
+2026-10-04,66,133
+2026-10-20,123,135
+2026-10-24,47389,138
+2026-11-07,48141,132
+2026-11-17,60216,142
+2026-11-24,61013,146
+2026-12-01,64850,145
+2026-12-05,67591,143
+2026-12-08,69359,143
+2026-12-19,69651,141
+
+"Table B: Search Console not-indexed reasons on Dec 27, 2026"
+reason,source,validation,pages
+Page with redirect,Website,Not Started,34844
+Alternate page with proper canonical tag,Website,Not Started,34762
+Not found (404),Website,Not Started,22
+Excluded by noindex tag,Website,Not Started,2
+Crawled - currently not indexed,Google systems,Not Started,19
+Blocked by robots.txt,Website,Passed,1
+Redirect error,Website,N/A,0
+Discovered - currently not indexed,Google systems,Passed,1
+Spam total (first two rows),69606
+
+"Table C: live check of the spam patterns, Dec 28, 2026"
+url_tested,response
+https://dentco.us/?detail/123456,Gone (410 rule)
+https://dentco.us/?goods/987654,Gone (410 rule)
+https://dentco.us/?jp/24680.html,Gone (410 rule)
+Note,"Test URLs follow the spam patterns; the response shown is the server's 410 ""Gone"" page."

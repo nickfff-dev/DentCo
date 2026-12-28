@@ -1,0 +1,81 @@
+"DentCo retired URLs and where each one goes now (Dec 28, 2026)"
+"77 URLs: 63 redirect (301) to a replacement page, 9 placeholder pages return 404, 1 duplicate page unpublished, 4 getting a 301 added. Sources: Redirection plugin rules, pages moved to Draft Dec 27, live checks Dec 28."
+
+old_url,status,destination,notes
+https://dentco.us/1-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/2-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/3-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/4-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/5-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/6-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/7-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/8-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/9-2/,404 (unpublished lorem ipsum page),none,Unpublished Dec 27; /5-2/ checked not found Dec 28
+https://dentco.us/aliso-viejo-body-shop/,301 redirect,https://dentco.us/aliso-viejo-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/auto-body-shop-laguna-hills/,301 redirect,https://dentco.us/laguna-hills-body-shop/,Redirection plugin rule (301)
+https://dentco.us/auto-body-shop-orange-county-ca/,301 redirect,https://dentco.us/orange-county/,Redirection plugin rule (301)
+https://dentco.us/avoid-insurance-car-repair/,301 redirect,https://dentco.us/shouldiuseinsurance/,Redirection plugin rule (301)
+https://dentco.us/best-body-shop-orange-county/,301 redirect,https://dentco.us/orange-county/,Redirection plugin rule (301)
+https://dentco.us/bmw-body-repair-orange-county/,301 redirect,https://dentco.us/bmw-auto-body-repair/,Redirection plugin rule (301)
+https://dentco.us/bmw-body-repair/,"4xx, no redirect (checked Dec 28)",,Suggest a 301 to /bmw-auto-body-repair/; internal links already point there
+https://dentco.us/bmw-body-shop-near-me/,301 redirect,https://dentco.us/bmw-auto-body-repair/,Redirection plugin rule (301)
+https://dentco.us/body-shop-near-laguna-niguel/,unpublished duplicate,https://dentco.us/laguna-niguel-auto-body-shop/,Duplicate of the Laguna Niguel page; unpublished Dec 27
+https://dentco.us/body-shop-without-insurance/,301 redirect,https://dentco.us/repair-car-without-insurance-claim/,Redirection plugin rule (301)
+https://dentco.us/book-estimate/,301 redirect,https://dentco.us/book-an-estimate/,Redirection plugin rule (301)
+https://dentco.us/bumper-repaint-cost/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/bumper-repair-cost-orange-county/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/bumper-repair-cost/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/bumper-repair/,301 redirect (checked Dec 28),https://dentco.us/bumper-repair-cost-near-me/,Lands on the bumper repair cost page
+https://dentco.us/carafx-insurance-impact/,301 redirect,https://dentco.us/carfax-damage-reporting-rules/,Redirection plugin rule (301)
+https://dentco.us/ceramic-coating/,301 redirect (checked Dec 28),https://dentco.us/our-unique-service/ceramic-coating/,"Redirect lands on the old service page, which is still published; internal links point to /ceramic-coating-cost/"
+https://dentco.us/complete-paint/,301 redirect,https://dentco.us/cost-of-painting-a-car/,Redirection plugin rule (301)
+https://dentco.us/contact/,301 redirect (checked Dec 28),https://dentco.us/contact-and-directions/,
+https://dentco.us/corona-del-mar-body-shop/,301 redirect,https://dentco.us/corona-del-mar-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/deductible-vs-repair-cost/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/dentco-pays-deductibles/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/does-a-repair-affect-my-carfax-or-insurance/,301 redirect,https://dentco.us/does-a-minor-accident-go-on-carfax/,Redirection plugin rule (301)
+https://dentco.us/full-paint-job-cost/,301 redirect,https://dentco.us/cost-of-painting-a-car/,Redirection plugin rule (301)
+https://dentco.us/guides/should-i-use-insurance/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/how-much-does-dent-repair-cost/,301 redirect,https://dentco.us/car-dent-repair-price/,Redirection plugin rule (301)
+https://dentco.us/how-much-does-it-cost-to-paint-a-car/,301 redirect,https://dentco.us/cost-of-painting-a-car/,Redirection plugin rule (301)
+https://dentco.us/insurance-vs-out-of-pocket-auto-body-repair/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/irvine-body-shop/,301 redirect,https://dentco.us/irvine-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/is-it-better-to-pay-out-of-pocket-for-car-repair/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/laguna-beach-body-shop/,301 redirect,https://dentco.us/laguna-beach-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/laguna-hills-auto-body-shop/,301 redirect,https://dentco.us/laguna-hills-body-shop/,Redirection plugin rule (301)
+https://dentco.us/laguna-niguel-body-shop/,301 redirect,https://dentco.us/laguna-niguel-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/lake-forest-body-shop/,301 redirect,https://dentco.us/lake-forest-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/lexus-body-repair/,301 redirect (checked Dec 28),https://dentco.us/lexus-body-repair-orange-county/,
+https://dentco.us/lifetime-warranty-details-2/,301 redirect,https://dentco.us/lifetime-warranty-details/,Redirection plugin rule (301)
+https://dentco.us/lucid-body-shop/,301 redirect,https://dentco.us/lucid-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/mercedes-body-repair/,301 redirect (checked Dec 28),https://dentco.us/mercedes-body-repair-orange-county/,
+https://dentco.us/mercedes-body-shop-near-me/,301 redirect,https://dentco.us/mercedes-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/minor-accident-repair-cost/,301 redirect,https://dentco.us/is-it-worth-fixing-minor-car-damage/,Redirection plugin rule (301)
+https://dentco.us/mission-viejo-body-shop/,"4xx, no redirect (checked Dec 28)",,Suggest a 301 to /mission-viejo-auto-body-shop/; internal links already point there
+https://dentco.us/newport-coast-body-shop/,301 redirect,https://dentco.us/newport-coast-auto-body-shop/,Redirection plugin rule (301)
+https://dentco.us/our-unique-service/bmw-body-repair/,301 redirect,https://dentco.us/bmw-auto-body-repair/,Redirection plugin rule (301)
+https://dentco.us/our-unique-service/bumper-repair/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/our-unique-service/complete-paint/,"4xx, no redirect (checked Dec 28)",,Suggest a 301 to /cost-of-painting-a-car/; internal links already point there
+https://dentco.us/our-unique-service/lexus-body-repair/,301 redirect,https://dentco.us/lexus-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/our-unique-service/mercedes-body-repair/,301 redirect,https://dentco.us/mercedes-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/our-unique-service/tesla-body-repair/,301 redirect,https://dentco.us/tesla-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/paintless-dent-repair-cost/,301 redirect,https://dentco.us/pdr-vs-traditional-paint-repair/,Redirection plugin rule (301)
+https://dentco.us/pdr-vs-traditional-repair/,"4xx, no redirect (checked Dec 28)",,Suggest a 301 to /pdr-vs-traditional-paint-repair/; internal links already point there
+https://dentco.us/porsche-auto-body-irvine/,301 redirect,https://dentco.us/porsche-collision-repair/,Redirection plugin rule (301)
+https://dentco.us/porsche-body-shop-near-me/,301 redirect,https://dentco.us/porsche-body-repair-irvine/,Redirection plugin rule (301)
+https://dentco.us/quick-bumper-repair/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/repair-vs-replace-cost/,301 redirect,https://dentco.us/repair-vs-replace-bumper-cost/,Redirection plugin rule (301)
+https://dentco.us/rivian-body-shop/,301 redirect,https://dentco.us/rivian-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/same-day-dent-repair/,301 redirect,https://dentco.us/1-day-collision-repair/,Redirection plugin rule (301)
+https://dentco.us/san-juan-capistrano-auto-body-shop/,301 redirect,https://dentco.us/san-juan-capistrano-body-shop/,Redirection plugin rule (301)
+https://dentco.us/services/,301 redirect,https://dentco.us/,Redirection plugin rule (301)
+https://dentco.us/services/paintless-dent-repair/,301 redirect (checked Dec 28),https://dentco.us/,Redirect lands on the homepage; internal links point to /pdr-vs-traditional-paint-repair/
+https://dentco.us/should-i-go-through-insurance-for-a-dent/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/terms/,301 redirect,https://dentco.us/,Redirection plugin rule (301)
+https://dentco.us/tesla-body-repair-cost/,301 redirect,https://dentco.us/tesla-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/tesla-body-shop-near-me/,301 redirect,https://dentco.us/tesla-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/tesla-repair-cost/,301 redirect,https://dentco.us/tesla-body-repair-orange-county/,Redirection plugin rule (301)
+https://dentco.us/use-auto-insurance-or-pay-out-of-pocket/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/wheel-repair/,301 redirect,https://dentco.us/bumper-repair-cost-near-me/,Redirection plugin rule (301)
+https://dentco.us/when-should-i-use-insurance/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
+https://dentco.us/will-a-claim-raise-my-insurance-premium/,301 redirect,https://dentco.us/out-of-pocket-vs-insurance/,Redirection plugin rule (301)
